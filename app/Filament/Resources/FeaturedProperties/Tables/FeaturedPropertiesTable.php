@@ -1,0 +1,72 @@
+<?php
+
+namespace App\Filament\Resources\FeaturedProperties\Tables;
+
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
+
+class FeaturedPropertiesTable
+{
+    public static function configure(Table $table): Table
+    {
+        return $table
+            ->columns([
+                TextColumn::make('title')
+                    ->searchable(),
+                TextColumn::make('price')
+                    ->money()
+                    ->sortable(),
+                TextColumn::make('location')
+                    ->searchable(),
+                TextColumn::make('city')
+                    ->searchable(),
+                TextColumn::make('type')
+                    ->badge(),
+                TextColumn::make('status')
+                    ->badge(),
+                TextColumn::make('bedrooms')
+                    ->numeric()
+                    ->sortable(),
+                TextColumn::make('bathrooms')
+                    ->numeric()
+                    ->sortable(),
+                TextColumn::make('area')
+                    ->numeric()
+                    ->sortable(),
+                IconColumn::make('is_featured')
+                    ->boolean(),
+                IconColumn::make('is_new')
+                    ->boolean(),
+                IconColumn::make('is_hot')
+                    ->boolean(),
+                ImageColumn::make('main_image'),
+                TextColumn::make('agent_id')
+                    ->numeric()
+                    ->sortable(),
+                TextColumn::make('created_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('updated_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->filters([
+                //
+            ])
+            ->recordActions([
+                EditAction::make(),
+            ])
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+}
